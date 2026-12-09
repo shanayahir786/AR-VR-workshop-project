@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ganga Pooja — A Virtual Aarti Experience</title>
+  <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Georgia, serif; background: #081b2b; color: #fff7df; }
+    #welcome {
+      position: fixed; z-index: 5; inset: 0; display: grid; place-items: center;
+      padding: 24px; text-align: center;
+      background: linear-gradient(180deg, rgba(5,20,38,.82), rgba(8,30,45,.94));
+    }
+    .panel { max-width: 620px; padding: 30px 26px; border: 1px solid #d9ae64; border-radius: 20px; background: rgba(10,31,48,.88); box-shadow: 0 12px 50px #0008; }
+    h1 { color: #ffd58a; font-size: clamp(2rem, 7vw, 3.5rem); margin: 0 0 10px; }
+    p { line-height: 1.6; }
+    button { border: 0; border-radius: 999px; padding: 13px 24px; margin: 8px; background: #e6b65f; color: #24180b; font-weight: bold; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #ffda91; }
+    #hint { position: fixed; z-index: 3; bottom: 14px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92%; padding: 9px 14px; border-radius: 20px; background: #071725c9; color: #fff2d5; font: 14px Arial, sans-serif; text-align: center; }
+    a-scene { height: 100vh; width: 100vw; }
+  </style>
+</head>
+<body>
+  <div id="welcome">
+    <div class="panel">
+      <h1>Ganga Pooja</h1>
+      <p><strong>Faith without boundaries.</strong></p>
+      <p>Take a peaceful virtual visit to the ghats of the Ganga. Watch the evening aarti, explore the glowing diyas, and make a virtual offering.</p>
+      <p>On a computer: use the mouse to look around. In a VR headset: use the headset controls to explore.</p>
+      <button id="enter">Enter the experience</button>
+    </div>
+  </div>
+
+  <div id="hint">Look around • Select a floating diya to make a virtual offering • Press VR to enter headset mode</div>
+
+  <a-scene renderer="colorManagement: true; physicallyCorrectLights: true" vr-mode-ui="enabled: true" background="color: #172b45">
+    <a-assets>
+      <a-mixin id="gold" material="color: #e9b65f; metalness: .55; roughness: .3"></a-mixin>
+      <a-mixin id="stone" material="color: #9b8067; roughness: .9"></a-mixin>
+    </a-assets>
+
+    <a-sky color="#172b45"></a-sky>
+    <a-entity light="type: ambient; color: #9bb8d4; intensity: .65"></a-entity>
+    <a-entity light="type: directional; color: #ffd69a; intensity: 1.1" position="-3 8 4"></a-entity>
+    <a-entity light="type: point; color: #ff9d42; intensity: 1.4; distance: 18" position="0 3 -5"></a-entity>
+
+    <!-- River -->
+    <a-plane position="0 -0.08 -8" rotation="-90 0 0" width="38" height="34" material="color: #174e70; metalness: .35; roughness: .22"></a-plane>
+    <a-plane position="0 -0.045 -8" rotation="-90 0 0" width="37" height="33" material="color: #236b87; opacity: .32; transparent: true"></a-plane>
+
+    <!-- Ghat steps -->
+    <a-box position="0 .0 1.8" width="22" height=".35" depth="5" mixin="stone"></a-box>
+    <a-box position="0 -.22 -1.0" width="22" height=".35" depth="2.8" mixin="stone"></a-box>
+    <a-box position="0 -.44 -2.9" width="22" height=".35" depth="1.4" mixin="stone"></a-box>
+
+    <!-- Distant temple and buildings -->
+    <a-box position="-7 2 -12" width="3.2" height="4" depth="2.8" material="color: #b58b64"></a-box>
+    <a-cone position="-7 4.7 -12" radius-bottom="2.1" radius-top=".15" height="2" material="color: #9d4d38"></a-cone>
+    <a-box position="7 1.6 -13" width="4" height="3.2" depth="3" material="color: #a78365"></a-box>
+    <a-cone position="7 3.8 -13" radius-bottom="2.3" radius-top=".1" height="2" material="color: #a34f3c"></a-cone>
+    <a-entity position="0 5 -19">
+      <a-text value="ॐ" align="center" color="#ffd58a" width="8" scale="3 3 3"></a-text>
+    </a-entity>
+
+    <!-- Aarti platform -->
+    <a-cylinder position="0 .35 -4.2" radius="2.1" height=".35" material="color: #8d5b36; metalness: .25"></a-cylinder>
+    <a-cylinder position="0 .57 -4.2" radius="1.6" height=".12" material="color: #d6a354"></a-cylinder>
+    <a-torus position="0 .68 -4.2" rotation="90 0 0" radius="1.25" radius-tubular=".035" material="color: #ffcf70"></a-torus>
+
+    <!-- Large ceremonial aarti lamps -->
+    <a-entity position="0 1.15 -4.2">
+      <a-cylinder position="0 .15 0" radius=".13" height=".9" material="color: #b77a32; metalness: .8"></a-cylinder>
+      <a-torus position="0 .58 0" rotation="90 0 0" radius=".42" radius-tubular=".08" material="color: #e5b45c; metalness: .7"></a-torus>
+      <a-entity position="0 .88 0">
+        <a-sphere radius=".22" scale=".65 1.4 .65" material="color: #ff9e22; emissive: #ff6a00; emissiveIntensity: 1.5" animation="property: scale; to: .55 1.65 .55; dir: alternate; dur: 500; loop: true"></a-sphere>
+        <a-light type="point" color="#ff9b38" intensity="1.8" distance="5"></a-light>
+      </a-entity>
+    </a-entity>
+
+    <!-- Floating diyas: click/tap to offer -->
+    <a-entity class="offering" position="-3 .18 -5.8" diya-offering>
+      <a-cylinder radius=".28" height=".09" material="color: #c47a38"></a-cylinder>
+      <a-sphere position="0 .18 0" radius=".12" scale=".65 1.5 .65" material="color: #ffbd55; emissive: #ff8a18; emissiveIntensity: 1.4" animation="property: scale; to: .5 1.8 .5; dir: alternate; dur: 650; loop: true"></a-sphere>
+      <a-light type="point" color="#ffad45" intensity=".7" distance="2"></a-light>
+    </a-entity>
+    <a-entity class="offering" position="3 .18 -6.5" diya-offering>
+      <a-cylinder radius=".28" height=".09" material="color: #c47a38"></a-cylinder>
+      <a-sphere position="0 .18 0" radius=".12" scale=".65 1.5 .65" material="color: #ffbd55; emissive: #ff8a18; emissiveIntensity: 1.4" animation="property: scale; to: .5 1.8 .5; dir: alternate; dur: 580; loop: true"></a-sphere>
+      <a-light type="point" color="#ffad45" intensity=".7" distance="2"></a-light>
+    </a-entity>
+    <a-entity class="offering" position="0 .18 -8" diya-offering>
+      <a-cylinder radius=".28" height=".09" material="color: #c47a38"></a-cylinder>
+      <a-sphere position="0 .18 0" radius=".12" scale=".65 1.5 .65" material="color: #ffbd55; emissive: #ff8a18; emissiveIntensity: 1.4" animation="property: scale; to: .5 1.8 .5; dir: alternate; dur: 720; loop: true"></a-sphere>
+      <a-light type="point" color="#ffad45" intensity=".7" distance="2"></a-light>
+    </a-entity>
+
+    <!-- Camera and interaction controls -->
+    <a-entity id="rig" position="0 1.65 5">
+      <a-camera look-controls wasd-controls="acceleration: 18">
+        <a-cursor color="#ffe2a3" fuse="false" raycaster="objects: .offering"></a-cursor>
+      </a-camera>
+      <a-entity laser-controls="hand: right" raycaster="objects: .offering"></a-entity>
+      <a-entity laser-controls="hand: left" raycaster="objects: .offering"></a-entity>
+    </a-entity>
+  </a-scene>
+
+  <script>
+    AFRAME.registerComponent('diya-offering', {
+      init: function () {
+        this.el.addEventListener('click', () => {
+          const diya = this.el;
+          diya.setAttribute('animation__float', {
+            property: 'position',
+            to: (diya.object3D.position.x * 0.7) + ' 1.1 -10',
+            dur: 2200,
+            easing: 'easeInOutQuad'
+          });
+          const hint = document.getElementById('hint');
+          hint.textContent = 'Your virtual diya is floating on the Ganga. Thank you for joining the aarti.';
+          setTimeout(() => { hint.textContent = 'Look around • Select another diya to make a virtual offering'; }, 4500);
+        });
+      }
+    });
+
+    document.getElementById('enter').addEventListener('click', () => {
+      document.getElementById('welcome').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
